@@ -46,3 +46,18 @@ export function ArtForm() {
     <button disabled={busy}>Send fan art</button><p role="status">{msg}</p>
   </form>);
 }
+export function Slider({ items }: { items: { src: string; caption: string }[] }) {
+  const [at, setAt] = useState(0);
+  const go = (el: HTMLElement | null, n: number) => el?.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
+  const track = () => document.getElementById("slides");
+  return (<div aria-roledescription="carousel" aria-label="Fan art gallery">
+    <div id="slides" className="slides" tabIndex={0} onScroll={e => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
+      {items.map(x => <figure key={x.src}><img src={x.src} alt={x.caption} loading="lazy" /><figcaption>{x.caption}</figcaption></figure>)}
+    </div>
+    <div className="controls">
+      <button type="button" aria-label="Previous artwork" disabled={at === 0} onClick={() => go(track(), at - 1)}>‹</button>
+      <span>{at + 1} of {items.length}</span>
+      <button type="button" aria-label="Next artwork" disabled={at >= items.length - 1} onClick={() => go(track(), at + 1)}>›</button>
+    </div>
+  </div>);
+}

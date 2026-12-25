@@ -23,3 +23,7 @@ h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:2.8rem;color:#f1d
 .cards a{flex:1 0 11rem;padding:1.1rem;border:1px solid #c6a46b66;border-radius:4px;background:#38271F;color:var(--cream);text-decoration:none}
 .cards b{display:block;font:700 1.35rem "Cormorant Garamond",serif;color:var(--gold)}
 input,textarea,select{background:var(--ivory)}button{background:var(--gold);color:var(--dark)}article{border-color:#c6a46b44}a{color:var(--gold)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides figure{flex:0 0 100%;margin:0;scroll-snap-align:center;text-align:center}
+.slides img{width:100%;height:min(70vh,32rem);object-fit:contain;background:#2a1a13}
+.controls{display:flex;justify-content:center;align-items:center;gap:1rem;margin-bottom:1.5rem}

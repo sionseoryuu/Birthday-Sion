@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { gallery } from "./gallery";
-import { Countdown, SubmitForm, ArtForm } from "./client";
+import { Countdown, SubmitForm, ArtForm, Slider } from "./client";
 export const dynamic = "force-dynamic";
 type Row = { id: string; display_name: string; body: string };
 type Art = { id: string; creator_name: string; artwork_title: string; url: string };
@@ -37,7 +37,10 @@ export default async function Page() {
       <a href={e.livestream_url} target="_blank" rel="noreferrer"><b>Watch live</b>Meet everyone on TikTok.</a>
     </nav>
     <section id="send"><h2>Leave something for Sion</h2><SubmitForm /></section>
-    <section id="art"><h2>Fan art</h2>{art.map(a => <article key={a.id}><img src={a.url} alt={`${a.artwork_title} by ${a.creator_name}`} style={{ maxWidth: "100%" }} loading="lazy" /><p>{a.artwork_title} by {a.creator_name}</p></article>)}<ArtForm /></section>
+    <section id="art"><h2>Fan art</h2><Slider items={[
+      ...["art_delune","keisya","art_delune","","","","art_delune",""].map((by, n) => ({ src: `/gallery/${n+1}.jpg`, caption: by ? `Art by ${by}` : "Fan art for Sion" })),
+      ...art.map(a => ({ src: a.url, caption: `${a.artwork_title} by ${a.creator_name}` })),
+    ]} /><ArtForm /></section>
     {lists.map(([title, rows]) => <section key={title}><h2>{title}</h2>{rows.length ? rows.map(r => <article key={r.id}><p>{r.body}</p><small>{r.display_name}</small></article>) : <p>Nothing here yet. Be the first.</p>}</section>)}
     <section><small>© Sion Seoryuu. TikTok Live: @sionseoryuu. <a href="/privacy">Privacy and community guidelines</a></small></section>
   </main>);
