@@ -1,0 +1,1 @@
+{"name":"sion-seoryuu-birthday","private":true,"packageManager":"pnpm@9.15.0","scripts":{"build":"pnpm -r build","typecheck":"pnpm -r typecheck"}}
