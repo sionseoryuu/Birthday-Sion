@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { gallery } from "./gallery";
+import { Effects } from "./effects";
 import { Countdown, SubmitForm, ArtForm, Slider } from "./client";
 export const dynamic = "force-dynamic";
 type Row = { id: string; display_name: string; body: string };
@@ -18,8 +19,11 @@ export default async function Page() {
   const e = event ?? { event_title: "A Night Between Two Years", event_description: "One birthday. One community. Countless memories.", event_date: "2026-12-31", event_time: "23:00:00", livestream_url: "https://www.tiktok.com/@sionseoryuu/live", event_status: "upcoming" };
   const label = e.event_status === "live" ? "Live now on TikTok" : e.event_status === "ended" ? "The livestream has ended" : "Join the celebration";
   return (<main>
+    <Effects />
+    <div className="grain" aria-hidden />
+    <div className="petals" aria-hidden>{Array.from({length:10},(_,i)=><i key={i} style={{left:`${(i*37)%100}%`,animationDelay:`${-i*1.7}s`,animationDuration:`${11+(i%4)*3}s`}} />)}</div>
     <section className="hero">
-      <img src="/hero.jpg" alt="Sion Seoryuu holding a red rose between his lips, beside a clock near midnight" />
+      <div className="frame"><img src="/hero.jpg" alt="Sion Seoryuu holding a red rose between his lips, beside a clock near midnight" /></div>
       <div className="intro">
         <h1>Sion Seoryuu</h1>
         <p className="sub">Birthday Eve 2027</p>
