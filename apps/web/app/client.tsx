@@ -13,7 +13,7 @@ export function SubmitForm() {
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); const form = e.currentTarget; setBusy(true); setMsg("Sending…");
     try {
-      const r = await fetch("/api/public/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      const r = await fetch("/api/public/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form).entries())) });
       const j = await r.json(); setMsg(j.message); if (j.ok) form.reset();
     } catch { setMsg("Could not send. Check your connection."); }
     setBusy(false);
@@ -25,5 +25,24 @@ export function SubmitForm() {
     <input name="website" className="trap" tabIndex={-1} autoComplete="off" aria-hidden />
     <p>Approved messages are shown publicly. Don’t include personal information.</p>
     <button disabled={busy}>Send message</button><p role="status">{msg}</p>
+  </form>);
+}
+export function ArtForm() {
+  const [msg, setMsg] = useState(""); const [busy, setBusy] = useState(false);
+  async function send(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault(); const form = e.currentTarget; const body = new FormData(form);
+    const file = body.get("image") as File;
+    if (file.size > 4 * 1024 * 1024) return setMsg("The image must be 4 MB or smaller.");
+    setBusy(true); setMsg("Uploading…");
+    try { const r = await fetch("/api/public/fan-art", { method: "POST", body }); const j = await r.json(); setMsg(j.message); if (j.ok) form.reset(); }
+    catch { setMsg("Could not upload. Check your connection."); }
+    setBusy(false);
+  }
+  return (<form onSubmit={send}>
+    <input name="creator" required maxLength={40} placeholder="Your name" aria-label="Your name" />
+    <input name="title" required maxLength={80} placeholder="Artwork title" aria-label="Artwork title" />
+    <input name="image" type="file" required accept="image/jpeg,image/png,image/webp" aria-label="Image" />
+    <label><input type="checkbox" name="consent" required style={{ width: "auto" }} /> I made this and agree it may be shown publicly after approval.</label><br />
+    <button disabled={busy}>Send fan art</button><p role="status">{msg}</p>
   </form>);
 }

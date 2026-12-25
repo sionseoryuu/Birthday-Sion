@@ -1,16 +1,20 @@
 import { createClient } from "@supabase/supabase-js";
-import { Countdown, SubmitForm } from "./client";
+import { gallery } from "./gallery";
+import { Countdown, SubmitForm, ArtForm } from "./client";
 export const dynamic = "force-dynamic";
-async function load() {
+type Row = { id: string; display_name: string; body: string };
+type Art = { id: string; creator_name: string; artwork_title: string; url: string };
+async function load(): Promise<{ event: any; lists: [string, Row[]][] }> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return { event: null, lists: [] };
   const db = createClient(url, key);
   const get = async (kind: string) => (await db.from("submissions").select("id,display_name,body").eq("kind", kind).eq("status","approved").order("is_featured",{ascending:false}).order("created_at",{ascending:false}).limit(20)).data ?? [];
   const [event, w, q, m] = await Promise.all([db.from("event_config").select("*").single(), get("wish"), get("question"), get("memory")]);
-  return { event: event.data, lists: [["Birthday wishes", w], ["Questions", q], ["Memory wall", m]] as const };
+  return { event: event.data, lists: [["Birthday wishes", w], ["Questions", q], ["Memory wall", m]] };
 }
 export default async function Page() {
   const { event, lists } = await load();
+  const art: Art[] = await gallery();
   const e = event ?? { event_title: "A Night Between Two Years", event_description: "One birthday. One community. Countless memories.", event_date: "2026-12-31", event_time: null, livestream_url: "https://www.tiktok.com/@sionseoryuu/live", event_status: "upcoming" };
   const label = e.event_status === "live" ? "Live now on TikTok" : e.event_status === "ended" ? "The livestream has ended" : "Join the celebration";
   return (<main>
@@ -22,7 +26,8 @@ export default async function Page() {
       <a className="btn" href="#send">Send birthday wishes</a>
     </section>
     <section id="send"><h2>Leave something for Sion</h2><SubmitForm /></section>
+    <section><h2>Fan art</h2>{art.map(a => <article key={a.id}><img src={a.url} alt={`${a.artwork_title} by ${a.creator_name}`} style={{ maxWidth: "100%" }} loading="lazy" /><p>{a.artwork_title} by {a.creator_name}</p></article>)}<ArtForm /></section>
     {lists.map(([title, rows]) => <section key={title}><h2>{title}</h2>{rows.length ? rows.map(r => <article key={r.id}><p>{r.body}</p><small>{r.display_name}</small></article>) : <p>Nothing here yet. Be the first.</p>}</section>)}
-    <section><small>© Sion Seoryuu. TikTok Live: @sionseoryuu</small></section>
+    <section><small>© Sion Seoryuu. TikTok Live: @sionseoryuu. <a href="/privacy">Privacy and community guidelines</a></small></section>
   </main>);
 }
