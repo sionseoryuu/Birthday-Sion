@@ -48,16 +48,26 @@ export function ArtForm() {
 }
 export function Slider({ items }: { items: { src: string; caption: string }[] }) {
   const [at, setAt] = useState(0);
-  const go = (el: HTMLElement | null, n: number) => el?.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
-  const track = () => document.getElementById("slides");
+  const track = () => document.getElementById("slides")!;
+  const left = (el: HTMLElement, c: HTMLElement) => c.offsetLeft - (el.clientWidth - c.clientWidth) / 2;
+  const go = (n: number) => { const el = track(), c = el.children[n] as HTMLElement | undefined; if (c) el.scrollTo({ left: left(el, c), behavior: "smooth" }); };
+  const onScroll = (el: HTMLElement) => {
+    const gaps = Array.from(el.children, c => Math.abs(left(el, c as HTMLElement) - el.scrollLeft));
+    setAt(gaps.indexOf(Math.min(...gaps)));
+  };
   return (<div aria-roledescription="carousel" aria-label="Fan art gallery">
-    <div id="slides" className="slides" tabIndex={0} onScroll={e => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
-      {items.map(x => <figure key={x.src}><img src={x.src} alt={x.caption} loading="lazy" /><figcaption>{x.caption}</figcaption></figure>)}
+    <div id="slides" className="slides" tabIndex={0} onScroll={e => onScroll(e.currentTarget)}>
+      {items.map((x, n) => <figure key={x.src} className={n === at ? "on" : ""}>
+        <div className="card">
+          <img src={x.src} alt={x.caption} loading="lazy" />
+          <figcaption><span>{x.caption}</span><a className="btn" href="#upload">Share yours</a></figcaption>
+        </div>
+      </figure>)}
     </div>
     <div className="controls">
-      <button type="button" aria-label="Previous artwork" disabled={at === 0} onClick={() => go(track(), at - 1)}>‹</button>
+      <button type="button" aria-label="Previous artwork" disabled={at === 0} onClick={() => go(at - 1)}>‹</button>
       <span>{at + 1} of {items.length}</span>
-      <button type="button" aria-label="Next artwork" disabled={at >= items.length - 1} onClick={() => go(track(), at + 1)}>›</button>
+      <button type="button" aria-label="Next artwork" disabled={at >= items.length - 1} onClick={() => go(at + 1)}>›</button>
     </div>
   </div>);
 }

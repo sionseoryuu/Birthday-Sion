@@ -72,12 +72,26 @@ button:active:not(:disabled),.btn:active,.cards a:active{scale:.95}
 img{max-width:100%}
 section{scroll-margin-top:1rem}
 .btn,button{min-height:44px}
-@media(max-width:599px){.cards{flex-direction:column}.cards a{flex:none}.hero .btn{display:block;margin:.5rem 0}}
+@media(max-width:599px){.cards{gap:.4rem;padding-inline:.6rem}.cards a{flex:1 1 0;min-width:0;padding:.6rem;font-size:.8rem}.cards b{font-size:1rem}.hero .btn{display:block;margin:.5rem 0}}
 @media(min-width:900px){
   .hero{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;min-height:100vh;padding:2rem}
   .intro{margin-top:0;padding:0}
   .cards{max-width:72rem;padding:2rem}
-  #art{max-width:72rem;display:grid;grid-template-columns:3fr 2fr;gap:0 2.5rem;align-items:center}
-  #art h2{grid-column:1/-1}
-  #art>*{min-width:0}
+  #art{max-width:72rem}
+  #upload{max-width:40rem;margin:auto}
+  .slides figure{flex-basis:62%}
+  .slides{padding-inline:19%}
 }
+/* title: room for script flourishes so nothing is clipped */
+.intro h1{font-size:clamp(3rem,14vw,5.5rem);line-height:1.35;padding:.1em .3em;margin-inline:-.2em}
+.intro{min-width:0}
+/* floating coverflow banner */
+#art{padding-inline:0}#upload{padding-inline:1.25rem}
+.slides{position:relative;gap:.75rem;padding:1.5rem 10% 2.5rem}
+.slides figure{flex:0 0 80%;scale:.88;opacity:.45;transition:scale .4s,opacity .4s}
+.slides figure.on{scale:1;opacity:1}
+.card{position:relative;border:1px solid #c6a46b88;background:#140c09;box-shadow:0 18px 35px #000a}
+.on .card{animation:float 4s ease-in-out infinite}
+.slides img{display:block;border:0}
+.slides figcaption{position:absolute;left:.5rem;right:.5rem;bottom:.5rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem .75rem;background:#140c09d9;text-align:left}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}

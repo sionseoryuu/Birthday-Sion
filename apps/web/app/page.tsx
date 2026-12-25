@@ -35,16 +35,16 @@ export default async function Page() {
         <a className="btn ghost" href="#send">Send birthday wishes</a>
       </div>
     </section>
+    <section id="art"><h2>Fan art</h2><Slider items={[
+      ...["art_delune","keisya","art_delune","","","","art_delune",""].map((by, n) => ({ src: `/gallery/${n+1}.jpg`, caption: by ? `Art by ${by}` : "Fan art for Sion" })),
+      ...art.map(a => ({ src: a.url, caption: `${a.artwork_title} by ${a.creator_name}` })),
+    ]} /><div id="upload"><ArtForm /></div></section>
     <nav className="cards" aria-label="Take part">
       <a href="#send"><b>Send a wish</b>Leave a message, question, or memory.</a>
       <a href="#art"><b>Share fan art</b>Upload your artwork for the gallery.</a>
       <a href={e.livestream_url} target="_blank" rel="noreferrer"><b>Watch live</b>Meet everyone on TikTok.</a>
     </nav>
     <section id="send"><h2>Leave something for Sion</h2><SubmitForm /></section>
-    <section id="art"><h2>Fan art</h2><Slider items={[
-      ...["art_delune","keisya","art_delune","","","","art_delune",""].map((by, n) => ({ src: `/gallery/${n+1}.jpg`, caption: by ? `Art by ${by}` : "Fan art for Sion" })),
-      ...art.map(a => ({ src: a.url, caption: `${a.artwork_title} by ${a.creator_name}` })),
-    ]} /><ArtForm /></section>
     {lists.map(([title, rows]) => <section key={title}><h2>{title}</h2>{rows.length ? rows.map(r => <article key={r.id}><p>{r.body}</p><small>{r.display_name}</small></article>) : <p>Nothing here yet. Be the first.</p>}</section>)}
     <section><small>© Sion Seoryuu. TikTok Live: @sionseoryuu. <a href="/privacy">Privacy and community guidelines</a></small></section>
   </main>);
