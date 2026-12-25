@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { gallery } from "./gallery";
 import { Effects } from "./effects";
+import { Music } from "./music";
 import { Countdown, SubmitForm, ArtForm, Slider } from "./client";
 export const dynamic = "force-dynamic";
 type Row = { id: string; display_name: string; body: string };
@@ -20,12 +21,14 @@ export default async function Page() {
   const label = e.event_status === "live" ? "Live now on TikTok" : e.event_status === "ended" ? "The livestream has ended" : "Join the celebration";
   return (<main>
     <Effects />
+    <Music />
     <div className="grain" aria-hidden />
     <div className="petals" aria-hidden>{Array.from({length:10},(_,i)=><i key={i} style={{left:`${(i*37)%100}%`,animationDelay:`${-i*1.7}s`,animationDuration:`${11+(i%4)*3}s`}} />)}</div>
     <section className="hero">
       <div className="frame"><img src="/hero.jpg" alt="Sion Seoryuu holding a red rose between his lips, beside a clock near midnight" /></div>
       <div className="intro">
         <h1>Sion Seoryuu</h1>
+        <p className="hbd">🎉 Happy Birthday, Sion! 🎂</p>
         <p className="sub">Birthday Eve 2027</p>
         <p className="tag">{e.event_title}.</p>
         <p>“One more year, one more story. Let’s make this night unforgettable.”</p>
