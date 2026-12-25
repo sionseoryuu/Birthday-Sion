@@ -15,18 +15,29 @@ async function load(): Promise<{ event: any; lists: [string, Row[]][] }> {
 export default async function Page() {
   const { event, lists } = await load();
   const art: Art[] = await gallery();
-  const e = event ?? { event_title: "A Night Between Two Years", event_description: "One birthday. One community. Countless memories.", event_date: "2026-12-31", event_time: null, livestream_url: "https://www.tiktok.com/@sionseoryuu/live", event_status: "upcoming" };
+  const e = event ?? { event_title: "A Night Between Two Years", event_description: "One birthday. One community. Countless memories.", event_date: "2026-12-31", event_time: "23:00:00", livestream_url: "https://www.tiktok.com/@sionseoryuu/live", event_status: "upcoming" };
   const label = e.event_status === "live" ? "Live now on TikTok" : e.event_status === "ended" ? "The livestream has ended" : "Join the celebration";
   return (<main>
     <section className="hero">
-      <p>Sion Seoryuu</p><h1>{e.event_title}</h1><p>{e.event_description}</p>
-      <p>{new Date(e.event_date).toLocaleDateString("en-GB",{dateStyle:"long",timeZone:"UTC"})}, {e.event_time ? `${e.event_time.slice(0,5)} WIB` : "time to be announced"}</p>
-      <Countdown date={e.event_date} time={e.event_time} />
-      <a className="btn" href={e.livestream_url} target="_blank" rel="noreferrer">{label}</a>
-      <a className="btn" href="#send">Send birthday wishes</a>
+      <img src="/hero.jpg" alt="Sion Seoryuu holding a red rose between his lips, beside a clock near midnight" />
+      <div className="intro">
+        <h1>Sion Seoryuu</h1>
+        <p className="sub">Birthday Eve 2027</p>
+        <p className="tag">{e.event_title}.</p>
+        <p>“One more year, one more story. Let’s make this night unforgettable.”</p>
+        <p>{new Date(e.event_date).toLocaleDateString("en-GB",{dateStyle:"long",timeZone:"UTC"})}, {e.event_time ? `${e.event_time.slice(0,5)} WIB` : "time to be announced"}<br />TikTok Live @sionseoryuu</p>
+        <Countdown date={e.event_date} time={e.event_time} />
+        <a className="btn" href={e.livestream_url} target="_blank" rel="noreferrer">{label}</a>
+        <a className="btn ghost" href="#send">Send birthday wishes</a>
+      </div>
     </section>
+    <nav className="cards" aria-label="Take part">
+      <a href="#send"><b>Send a wish</b>Leave a message, question, or memory.</a>
+      <a href="#art"><b>Share fan art</b>Upload your artwork for the gallery.</a>
+      <a href={e.livestream_url} target="_blank" rel="noreferrer"><b>Watch live</b>Meet everyone on TikTok.</a>
+    </nav>
     <section id="send"><h2>Leave something for Sion</h2><SubmitForm /></section>
-    <section><h2>Fan art</h2>{art.map(a => <article key={a.id}><img src={a.url} alt={`${a.artwork_title} by ${a.creator_name}`} style={{ maxWidth: "100%" }} loading="lazy" /><p>{a.artwork_title} by {a.creator_name}</p></article>)}<ArtForm /></section>
+    <section id="art"><h2>Fan art</h2>{art.map(a => <article key={a.id}><img src={a.url} alt={`${a.artwork_title} by ${a.creator_name}`} style={{ maxWidth: "100%" }} loading="lazy" /><p>{a.artwork_title} by {a.creator_name}</p></article>)}<ArtForm /></section>
     {lists.map(([title, rows]) => <section key={title}><h2>{title}</h2>{rows.length ? rows.map(r => <article key={r.id}><p>{r.body}</p><small>{r.display_name}</small></article>) : <p>Nothing here yet. Be the first.</p>}</section>)}
     <section><small>© Sion Seoryuu. TikTok Live: @sionseoryuu. <a href="/privacy">Privacy and community guidelines</a></small></section>
   </main>);
